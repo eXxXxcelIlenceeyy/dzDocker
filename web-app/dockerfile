@@ -1,0 +1,11 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Копируем HTML файл в рабочую директорию
+COPY index.html .
+
+EXPOSE 8000
+
+# Запускаем встроенный веб-сервер Python на порту 8000
+CMD ["python", "-m", "http.server", "8000", "--bind", "0.0.0.0"]
